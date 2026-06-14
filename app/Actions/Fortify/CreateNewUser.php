@@ -34,11 +34,14 @@ class CreateNewUser implements CreatesNewUsers
                 'email' => $input['email'],
                 'password' => Hash::make($input['password']),
             ]), function (User $user) {
+                /* @chisel-teams */
                 $this->createTeam($user);
+                /* @end-chisel-teams */
             });
         });
     }
 
+    /* @chisel-teams */
     /**
      * Create a personal team for the user.
      */
@@ -50,4 +53,5 @@ class CreateNewUser implements CreatesNewUsers
             'personal_team' => true,
         ]));
     }
+    /* @end-chisel-teams */
 }

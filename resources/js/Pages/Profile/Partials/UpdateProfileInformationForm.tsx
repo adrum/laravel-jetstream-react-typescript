@@ -1,5 +1,8 @@
 import { router } from '@inertiajs/core';
-import { Link, useForm } from '@inertiajs/react';
+/* @chisel-email-verification */
+import { Link } from '@inertiajs/react';
+/* @end-chisel-email-verification */
+import { useForm } from '@inertiajs/react';
 import classNames from 'classnames';
 import React, { useRef, useState } from 'react';
 import useRoute from '@/Hooks/useRoute';
@@ -28,7 +31,9 @@ export default function UpdateProfileInformationForm({ user }: Props) {
   const [photoPreview, setPhotoPreview] = useState<string | null>(null);
   const photoRef = useRef<HTMLInputElement>(null);
   const page = useTypedPage();
+  /* @chisel-email-verification */
   const [verificationLinkSent, setVerificationLinkSent] = useState(false);
+  /* @end-chisel-email-verification */
 
   function updateProfileInformation() {
     form.post(route('user-profile-information.update'), {
@@ -182,6 +187,7 @@ export default function UpdateProfileInformationForm({ user }: Props) {
         />
         <InputError message={form.errors.email} className="mt-2" />
 
+        {/* @chisel-email-verification */}
         {page.props.jetstream.hasEmailVerification &&
         user.email_verified_at === null ? (
           <div>
@@ -207,6 +213,7 @@ export default function UpdateProfileInformationForm({ user }: Props) {
             )}
           </div>
         ) : null}
+        {/* @end-chisel-email-verification */}
       </div>
     </FormSection>
   );

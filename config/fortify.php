@@ -146,7 +146,9 @@ return [
     'features' => [
         Features::registration(),
         Features::resetPasswords(),
-        // Features::emailVerification(),
+        /* @chisel-email-verification */
+        Features::emailVerification(),
+        /* @end-chisel-email-verification */
         Features::updateProfileInformation(),
         Features::updatePasswords(),
         Features::twoFactorAuthentication([

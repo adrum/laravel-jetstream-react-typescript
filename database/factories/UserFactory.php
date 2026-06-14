@@ -10,7 +10,7 @@ use Illuminate\Support\Str;
 use Laravel\Jetstream\Features;
 
 /**
- * @extends \Illuminate\Database\Eloquent\Factories\Factory<\App\Models\User>
+ * @extends Factory<User>
  */
 class UserFactory extends Factory
 {
@@ -35,10 +35,13 @@ class UserFactory extends Factory
             'two_factor_recovery_codes' => null,
             'remember_token' => Str::random(10),
             'profile_photo_path' => null,
+            /* @chisel-teams */
             'current_team_id' => null,
+            /* @end-chisel-teams */
         ];
     }
 
+    /* @chisel-email-verification */
     /**
      * Indicate that the model's email address should be unverified.
      */
@@ -48,7 +51,9 @@ class UserFactory extends Factory
             'email_verified_at' => null,
         ]);
     }
+    /* @end-chisel-email-verification */
 
+    /* @chisel-teams */
     /**
      * Indicate that the user should have a personal team.
      */
@@ -69,4 +74,5 @@ class UserFactory extends Factory
             'ownedTeams'
         );
     }
+    /* @end-chisel-teams */
 }

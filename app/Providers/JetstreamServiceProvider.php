@@ -27,17 +27,22 @@ class JetstreamServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
+        /* @chisel-api */
         $this->configurePermissions();
+        /* @end-chisel-api */
 
+        /* @chisel-teams */
         Jetstream::createTeamsUsing(CreateTeam::class);
         Jetstream::updateTeamNamesUsing(UpdateTeamName::class);
         Jetstream::addTeamMembersUsing(AddTeamMember::class);
         Jetstream::inviteTeamMembersUsing(InviteTeamMember::class);
         Jetstream::removeTeamMembersUsing(RemoveTeamMember::class);
         Jetstream::deleteTeamsUsing(DeleteTeam::class);
+        /* @end-chisel-teams */
         Jetstream::deleteUsersUsing(DeleteUser::class);
     }
 
+    /* @chisel-api */
     /**
      * Configure the roles and permissions that are available within the application.
      */
@@ -58,4 +63,5 @@ class JetstreamServiceProvider extends ServiceProvider
             'update',
         ])->description('Editor users have the ability to read, create, and update.');
     }
+    /* @end-chisel-api */
 }

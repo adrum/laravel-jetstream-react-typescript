@@ -2,6 +2,7 @@ type DateTime = string;
 
 export type Nullable<T> = T | null;
 
+/* @chisel-teams */
 export interface Team {
   id: number;
   name: string;
@@ -9,12 +10,15 @@ export interface Team {
   created_at: DateTime;
   updated_at: DateTime;
 }
+/* @end-chisel-teams */
 
 export interface User {
   id: number;
   name: string;
   email: string;
+  /* @chisel-teams */
   current_team_id: Nullable<number>;
+  /* @end-chisel-teams */
   profile_photo_path: Nullable<string>;
   profile_photo_url: string;
   two_factor_enabled: boolean;
@@ -26,25 +30,35 @@ export interface User {
 export interface Auth {
   user: Nullable<
     User & {
+      /* @chisel-teams */
       all_teams?: Team[];
       current_team?: Team;
+      /* @end-chisel-teams */
     }
   >;
 }
 
 export type InertiaSharedProps<T = {}> = T & {
   jetstream: {
+    /* @chisel-teams */
     canCreateTeams: boolean;
+    /* @end-chisel-teams */
     canManageTwoFactorAuthentication: boolean;
     canUpdatePassword: boolean;
     canUpdateProfileInformation: boolean;
     flash: any;
     hasAccountDeletionFeatures: boolean;
+    /* @chisel-api */
     hasApiFeatures: boolean;
+    /* @end-chisel-api */
+    /* @chisel-teams */
     hasTeamFeatures: boolean;
+    /* @end-chisel-teams */
     hasTermsAndPrivacyPolicyFeature: boolean;
     managesProfilePhotos: boolean;
+    /* @chisel-email-verification */
     hasEmailVerification: boolean;
+    /* @end-chisel-email-verification */
   };
   auth: Auth;
   errorBags: any;
@@ -63,6 +77,7 @@ export interface Session {
   last_active: DateTime;
 }
 
+/* @chisel-api */
 export interface ApiToken {
   id: number;
   name: string;
@@ -71,7 +86,9 @@ export interface ApiToken {
   created_at: DateTime;
   updated_at: DateTime;
 }
+/* @end-chisel-api */
 
+/* @chisel-teams */
 export interface JetstreamTeamPermissions {
   canAddTeamMembers: boolean;
   canDeleteTeam: boolean;
@@ -94,3 +111,4 @@ export interface TeamInvitation {
   created_at: DateTime;
   updated_at: DateTime;
 }
+/* @end-chisel-teams */

@@ -60,8 +60,12 @@ return [
     'features' => [
         // Features::termsAndPrivacyPolicy(),
         // Features::profilePhotos(),
-        // Features::api(),
+        /* @chisel-api */
+        Features::api(),
+        /* @end-chisel-api */
+        /* @chisel-teams */
         Features::teams(['invitations' => true]),
+        /* @end-chisel-teams */
         Features::accountDeletion(),
     ],
 

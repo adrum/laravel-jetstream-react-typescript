@@ -10,12 +10,12 @@ use Laravel\Jetstream\Contracts\DeletesUsers;
 
 class DeleteUser implements DeletesUsers
 {
+    /* @chisel-teams */
     /**
      * Create a new action instance.
      */
-    public function __construct(protected DeletesTeams $deletesTeams)
-    {
-    }
+    public function __construct(protected DeletesTeams $deletesTeams) {}
+    /* @end-chisel-teams */
 
     /**
      * Delete the given user.
@@ -23,13 +23,18 @@ class DeleteUser implements DeletesUsers
     public function delete(User $user): void
     {
         DB::transaction(function () use ($user) {
+            /* @chisel-teams */
             $this->deleteTeams($user);
+            /* @end-chisel-teams */
             $user->deleteProfilePhoto();
+            /* @chisel-api */
             $user->tokens->each->delete();
+            /* @end-chisel-api */
             $user->delete();
         });
     }
 
+    /* @chisel-teams */
     /**
      * Delete the teams and team associations attached to the user.
      */
@@ -41,4 +46,5 @@ class DeleteUser implements DeletesUsers
             $this->deletesTeams->delete($team);
         });
     }
+    /* @end-chisel-teams */
 }
