@@ -6,7 +6,7 @@ export default defineConfig({
   plugins: [
     laravel({
       input: 'resources/js/app.tsx',
-      // ssr: 'resources/js/ssr.tsx',
+      ssr: 'resources/js/ssr.tsx',
       refresh: true,
     }),
     react(),
@@ -16,7 +16,4 @@ export default defineConfig({
       '@': '/resources/js',
     },
   },
-  // ssr: {
-  //   noExternal: ['@inertiajs/server'],
-  // },
 });
