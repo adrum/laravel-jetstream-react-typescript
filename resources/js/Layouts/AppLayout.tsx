@@ -16,7 +16,7 @@ import { Team } from '@/types';
 
 interface Props {
   title: string;
-  renderHeader?(): JSX.Element;
+  renderHeader?(): React.JSX.Element;
 }
 
 export default function AppLayout({

@@ -5,7 +5,7 @@ import SectionTitle from '@/Components/SectionTitle';
 interface Props {
   title: string;
   description: string;
-  renderActions?(): JSX.Element;
+  renderActions?(): React.JSX.Element;
   onSubmit(): void;
 }
 

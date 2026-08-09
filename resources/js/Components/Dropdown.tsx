@@ -6,7 +6,7 @@ interface Props {
   align?: string;
   width?: string | number;
   contentClasses?: string;
-  renderTrigger(): JSX.Element;
+  renderTrigger(): React.JSX.Element;
 }
 
 export default function Dropdown({
