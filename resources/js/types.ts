@@ -27,6 +27,14 @@ export interface User {
   updated_at: DateTime;
 }
 
+export interface Passkey {
+  id: number;
+  name: string;
+  authenticator: Nullable<string>;
+  created_at_diff: Nullable<string>;
+  last_used_at_diff: Nullable<string>;
+}
+
 export interface Auth {
   user: Nullable<
     User & {

@@ -28,6 +28,7 @@
   "dependencies": {
     "@headlessui/react": "^2.2.0",
     "@inertiajs/react": "^2.0.0",
+    "@laravel/passkeys": "^0.2.0",
     "classnames": "^2.5.1",
     "lodash": "^4.17.21",
     "react": "^18.3.1",

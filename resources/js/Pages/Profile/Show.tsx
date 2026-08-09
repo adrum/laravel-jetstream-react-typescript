@@ -1,22 +1,27 @@
 import React from 'react';
 import DeleteUserForm from '@/Pages/Profile/Partials/DeleteUserForm';
 import LogoutOtherBrowserSessions from '@/Pages/Profile/Partials/LogoutOtherBrowserSessionsForm';
+import ManagePasskeysForm from '@/Pages/Profile/Partials/ManagePasskeysForm';
 import TwoFactorAuthenticationForm from '@/Pages/Profile/Partials/TwoFactorAuthenticationForm';
 import UpdatePasswordForm from '@/Pages/Profile/Partials/UpdatePasswordForm';
 import UpdateProfileInformationForm from '@/Pages/Profile/Partials/UpdateProfileInformationForm';
 import useTypedPage from '@/Hooks/useTypedPage';
 import SectionBorder from '@/Components/SectionBorder';
 import AppLayout from '@/Layouts/AppLayout';
-import { Session } from '@/types';
+import { Passkey, Session } from '@/types';
 
 interface Props {
   sessions: Session[];
   confirmsTwoFactorAuthentication: boolean;
+  canManagePasskeys: boolean;
+  passkeys: Passkey[];
 }
 
 export default function Show({
   sessions,
   confirmsTwoFactorAuthentication,
+  canManagePasskeys,
+  passkeys,
 }: Props) {
   const page = useTypedPage();
 
@@ -52,6 +57,14 @@ export default function Show({
               <TwoFactorAuthenticationForm
                 requiresConfirmation={confirmsTwoFactorAuthentication}
               />
+
+              <SectionBorder />
+            </div>
+          ) : null}
+
+          {canManagePasskeys ? (
+            <div className="mt-10 sm:mt-0">
+              <ManagePasskeysForm passkeys={passkeys} />
 
               <SectionBorder />
             </div>

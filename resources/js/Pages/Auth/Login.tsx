@@ -8,6 +8,7 @@ import InputLabel from '@/Components/InputLabel';
 import PrimaryButton from '@/Components/PrimaryButton';
 import TextInput from '@/Components/TextInput';
 import InputError from '@/Components/InputError';
+import PasskeyVerify from '@/Components/PasskeyVerify';
 
 interface Props {
   canResetPassword: boolean;
@@ -38,6 +39,8 @@ export default function Login({ canResetPassword, status }: Props) {
           {status}
         </div>
       )}
+
+      <PasskeyVerify />
 
       <form onSubmit={onSubmit}>
         <div>
