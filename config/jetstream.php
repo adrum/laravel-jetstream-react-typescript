@@ -58,15 +58,21 @@ return [
     */
 
     'features' => [
+        /* @chisel-terms */
         // Features::termsAndPrivacyPolicy(),
+        /* @end-chisel-terms */
+        /* @chisel-profile-photos */
         // Features::profilePhotos(),
+        /* @end-chisel-profile-photos */
         /* @chisel-api */
         Features::api(),
         /* @end-chisel-api */
         /* @chisel-teams */
         Features::teams(['invitations' => true]),
         /* @end-chisel-teams */
+        /* @chisel-account-deletion */
         Features::accountDeletion(),
+        /* @end-chisel-account-deletion */
     ],
 
     /*
@@ -80,6 +86,8 @@ return [
     |
     */
 
+    /* @chisel-profile-photos */
     'profile_photo_disk' => 'public',
+    /* @end-chisel-profile-photos */
 
 ];

@@ -1,27 +1,46 @@
 import React from 'react';
+/* @chisel-account-deletion */
 import DeleteUserForm from '@/Pages/Profile/Partials/DeleteUserForm';
+/* @end-chisel-account-deletion */
 import LogoutOtherBrowserSessions from '@/Pages/Profile/Partials/LogoutOtherBrowserSessionsForm';
+/* @chisel-passkeys */
 import ManagePasskeysForm from '@/Pages/Profile/Partials/ManagePasskeysForm';
+/* @end-chisel-passkeys */
+/* @chisel-2fa */
 import TwoFactorAuthenticationForm from '@/Pages/Profile/Partials/TwoFactorAuthenticationForm';
+/* @end-chisel-2fa */
 import UpdatePasswordForm from '@/Pages/Profile/Partials/UpdatePasswordForm';
 import UpdateProfileInformationForm from '@/Pages/Profile/Partials/UpdateProfileInformationForm';
 import useTypedPage from '@/Hooks/useTypedPage';
 import SectionBorder from '@/Components/SectionBorder';
 import AppLayout from '@/Layouts/AppLayout';
-import { Passkey, Session } from '@/types';
+import {
+  /* @chisel-passkeys */
+  Passkey,
+  /* @end-chisel-passkeys */
+  Session,
+} from '@/types';
 
 interface Props {
   sessions: Session[];
+  /* @chisel-2fa */
   confirmsTwoFactorAuthentication: boolean;
+  /* @end-chisel-2fa */
+  /* @chisel-passkeys */
   canManagePasskeys: boolean;
   passkeys: Passkey[];
+  /* @end-chisel-passkeys */
 }
 
 export default function Show({
   sessions,
+  /* @chisel-2fa */
   confirmsTwoFactorAuthentication,
+  /* @end-chisel-2fa */
+  /* @chisel-passkeys */
   canManagePasskeys,
   passkeys,
+  /* @end-chisel-passkeys */
 }: Props) {
   const page = useTypedPage();
 
@@ -52,6 +71,7 @@ export default function Show({
             </div>
           ) : null}
 
+          {/* @chisel-2fa */}
           {page.props.jetstream.canManageTwoFactorAuthentication ? (
             <div className="mt-10 sm:mt-0">
               <TwoFactorAuthenticationForm
@@ -61,7 +81,9 @@ export default function Show({
               <SectionBorder />
             </div>
           ) : null}
+          {/* @end-chisel-2fa */}
 
+          {/* @chisel-passkeys */}
           {canManagePasskeys ? (
             <div className="mt-10 sm:mt-0">
               <ManagePasskeysForm passkeys={passkeys} />
@@ -69,11 +91,13 @@ export default function Show({
               <SectionBorder />
             </div>
           ) : null}
+          {/* @end-chisel-passkeys */}
 
           <div className="mt-10 sm:mt-0">
             <LogoutOtherBrowserSessions sessions={sessions} />
           </div>
 
+          {/* @chisel-account-deletion */}
           {page.props.jetstream.hasAccountDeletionFeatures ? (
             <>
               <SectionBorder />
@@ -83,6 +107,7 @@ export default function Show({
               </div>
             </>
           ) : null}
+          {/* @end-chisel-account-deletion */}
         </div>
       </div>
     </AppLayout>

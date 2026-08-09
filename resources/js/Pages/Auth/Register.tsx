@@ -2,23 +2,31 @@ import { Link, useForm, Head } from '@inertiajs/react';
 import classNames from 'classnames';
 import React from 'react';
 import useRoute from '@/Hooks/useRoute';
+/* @chisel-terms */
 import useTypedPage from '@/Hooks/useTypedPage';
+/* @end-chisel-terms */
 import AuthenticationCard from '@/Components/AuthenticationCard';
+/* @chisel-terms */
 import Checkbox from '@/Components/Checkbox';
+/* @end-chisel-terms */
 import InputLabel from '@/Components/InputLabel';
 import PrimaryButton from '@/Components/PrimaryButton';
 import TextInput from '@/Components/TextInput';
 import InputError from '@/Components/InputError';
 
 export default function Register() {
+  /* @chisel-terms */
   const page = useTypedPage();
+  /* @end-chisel-terms */
   const route = useRoute();
   const form = useForm({
     name: '',
     email: '',
     password: '',
     password_confirmation: '',
+    /* @chisel-terms */
     terms: false,
+    /* @end-chisel-terms */
   });
 
   function onSubmit(e: React.FormEvent) {
@@ -96,6 +104,7 @@ export default function Register() {
           />
         </div>
 
+        {/* @chisel-terms */}
         {page.props.jetstream.hasTermsAndPrivacyPolicyFeature && (
           <div className="mt-4">
             <InputLabel htmlFor="terms">
@@ -131,6 +140,7 @@ export default function Register() {
             </InputLabel>
           </div>
         )}
+        {/* @end-chisel-terms */}
 
         <div className="flex items-center justify-end mt-4">
           <Link

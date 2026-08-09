@@ -20,12 +20,16 @@ class UpdateUserProfileInformation implements UpdatesUserProfileInformation
         Validator::make($input, [
             'name' => ['required', 'string', 'max:255'],
             'email' => ['required', 'email', 'max:255', Rule::unique('users')->ignore($user->id)],
+            /* @chisel-profile-photos */
             'photo' => ['nullable', 'mimes:jpg,jpeg,png', 'max:1024'],
+            /* @end-chisel-profile-photos */
         ])->validateWithBag('updateProfileInformation');
 
+        /* @chisel-profile-photos */
         if (isset($input['photo'])) {
             $user->updateProfilePhoto($input['photo']);
         }
+        /* @end-chisel-profile-photos */
 
         if ($input['email'] !== $user->email &&
             $user instanceof MustVerifyEmail) {

@@ -19,14 +19,19 @@ export interface User {
   /* @chisel-teams */
   current_team_id: Nullable<number>;
   /* @end-chisel-teams */
+  /* @chisel-profile-photos */
   profile_photo_path: Nullable<string>;
   profile_photo_url: string;
+  /* @end-chisel-profile-photos */
+  /* @chisel-2fa */
   two_factor_enabled: boolean;
+  /* @end-chisel-2fa */
   email_verified_at: Nullable<DateTime>;
   created_at: DateTime;
   updated_at: DateTime;
 }
 
+/* @chisel-passkeys */
 export interface Passkey {
   id: number;
   name: string;
@@ -34,6 +39,7 @@ export interface Passkey {
   created_at_diff: Nullable<string>;
   last_used_at_diff: Nullable<string>;
 }
+/* @end-chisel-passkeys */
 
 export interface Auth {
   user: Nullable<
@@ -51,18 +57,24 @@ export type InertiaSharedProps<T = {}> = T & {
     /* @chisel-teams */
     canCreateTeams: boolean;
     /* @end-chisel-teams */
+    /* @chisel-2fa */
     canManageTwoFactorAuthentication: boolean;
+    /* @end-chisel-2fa */
     canUpdatePassword: boolean;
     canUpdateProfileInformation: boolean;
     flash: any;
+    /* @chisel-account-deletion */
     hasAccountDeletionFeatures: boolean;
+    /* @end-chisel-account-deletion */
     /* @chisel-api */
     hasApiFeatures: boolean;
     /* @end-chisel-api */
     /* @chisel-teams */
     hasTeamFeatures: boolean;
     /* @end-chisel-teams */
+    /* @chisel-terms */
     hasTermsAndPrivacyPolicyFeature: boolean;
+    /* @end-chisel-terms */
     managesProfilePhotos: boolean;
     /* @chisel-email-verification */
     hasEmailVerification: boolean;

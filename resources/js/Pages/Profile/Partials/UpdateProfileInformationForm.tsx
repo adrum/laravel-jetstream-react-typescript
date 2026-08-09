@@ -1,4 +1,6 @@
+/* @chisel-profile-photos */
 import { router } from '@inertiajs/core';
+/* @end-chisel-profile-photos */
 /* @chisel-email-verification */
 import { Link } from '@inertiajs/react';
 /* @end-chisel-email-verification */
@@ -12,7 +14,9 @@ import InputError from '@/Components/InputError';
 import InputLabel from '@/Components/InputLabel';
 import PrimaryButton from '@/Components/PrimaryButton';
 import TextInput from '@/Components/TextInput';
+/* @chisel-profile-photos */
 import SecondaryButton from '@/Components/SecondaryButton';
+/* @end-chisel-profile-photos */
 import { User } from '@/types';
 import useTypedPage from '@/Hooks/useTypedPage';
 
@@ -25,11 +29,15 @@ export default function UpdateProfileInformationForm({ user }: Props) {
     _method: 'PUT',
     name: user.name,
     email: user.email,
+    /* @chisel-profile-photos */
     photo: null as File | null,
+    /* @end-chisel-profile-photos */
   });
   const route = useRoute();
+  /* @chisel-profile-photos */
   const [photoPreview, setPhotoPreview] = useState<string | null>(null);
   const photoRef = useRef<HTMLInputElement>(null);
+  /* @end-chisel-profile-photos */
   const page = useTypedPage();
   /* @chisel-email-verification */
   const [verificationLinkSent, setVerificationLinkSent] = useState(false);
@@ -39,10 +47,13 @@ export default function UpdateProfileInformationForm({ user }: Props) {
     form.post(route('user-profile-information.update'), {
       errorBag: 'updateProfileInformation',
       preserveScroll: true,
+      /* @chisel-profile-photos */
       onSuccess: () => clearPhotoFileInput(),
+      /* @end-chisel-profile-photos */
     });
   }
 
+  /* @chisel-profile-photos */
   function selectNewPhoto() {
     photoRef.current?.click();
   }
@@ -82,6 +93,7 @@ export default function UpdateProfileInformationForm({ user }: Props) {
     }
   }
 
+  /* @end-chisel-profile-photos */
   return (
     <FormSection
       onSubmit={updateProfileInformation}
@@ -102,6 +114,7 @@ export default function UpdateProfileInformationForm({ user }: Props) {
         </>
       )}
     >
+      {/* @chisel-profile-photos */}
       {/* <!-- Profile Photo --> */}
       {page.props.jetstream.managesProfilePhotos ? (
         <div className="col-span-6 sm:col-span-4">
@@ -160,6 +173,7 @@ export default function UpdateProfileInformationForm({ user }: Props) {
           <InputError message={form.errors.photo} className="mt-2" />
         </div>
       ) : null}
+      {/* @end-chisel-profile-photos */}
 
       {/* <!-- Name --> */}
       <div className="col-span-6 sm:col-span-4">

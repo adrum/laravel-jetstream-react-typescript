@@ -48,11 +48,13 @@ export default function CreateTeamForm() {
         <InputLabel value="Team Owner" />
 
         <div className="flex items-center mt-2">
+          {/* @chisel-profile-photos */}
           <img
             className="w-12 h-12 rounded-full object-cover"
             src={page.props.auth.user?.profile_photo_url}
             alt={page.props.auth.user?.name}
           />
+          {/* @end-chisel-profile-photos */}
 
           <div className="ml-4 leading-tight">
             <div className="text-gray-900 dark:text-white">

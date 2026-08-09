@@ -7,7 +7,9 @@ use Inertia\Inertia;
 Route::get('/', function () {
     return Inertia::render('Welcome', [
         'canLogin' => Route::has('login'),
+        /* @chisel-registration */
         'canRegister' => Route::has('register'),
+        /* @end-chisel-registration */
         'laravelVersion' => Application::VERSION,
         'phpVersion' => PHP_VERSION,
     ]);

@@ -18,7 +18,13 @@ laravel new --using=adrum/laravel-jetstream-react-typescript
 
 Documentation for Official Laravel Jetstream can be found on the [Laravel website](https://jetstream.laravel.com/). This project is not an official Laravel Jestream starter kit, but most of the documentation for Jetstream should apply to this project as well.
 
-Note: The installer has already been run for you, so you can skip the `jetstream:install` command. Feel free to disable Jetstream features you don't need in the `conifg/jetstream.php` file.
+Note: The installer has already been run for you, so you can skip the `jetstream:install` command. Instead, you will be asked which authentication and Jetstream features you want to keep, and the code, routes, migrations, and tests for anything you leave out are removed from your new project.
+
+You can re-run that prompt at any time before the first `composer update` with:
+
+```bash
+php artisan install:features
+```
 
 ## Other Starter Kits
 

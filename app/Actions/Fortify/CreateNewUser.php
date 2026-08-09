@@ -8,7 +8,10 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Validator;
 use Laravel\Fortify\Contracts\CreatesNewUsers;
+/* @chisel-terms */
 use Laravel\Jetstream\Jetstream;
+
+/* @end-chisel-terms */
 
 class CreateNewUser implements CreatesNewUsers
 {
@@ -25,7 +28,9 @@ class CreateNewUser implements CreatesNewUsers
             'name' => ['required', 'string', 'max:255'],
             'email' => ['required', 'string', 'email', 'max:255', 'unique:users'],
             'password' => $this->passwordRules(),
+            /* @chisel-terms */
             'terms' => Jetstream::hasTermsAndPrivacyPolicyFeature() ? ['accepted', 'required'] : '',
+            /* @end-chisel-terms */
         ])->validate();
 
         return DB::transaction(function () use ($input) {
@@ -34,9 +39,7 @@ class CreateNewUser implements CreatesNewUsers
                 'email' => $input['email'],
                 'password' => Hash::make($input['password']),
             ]), function (User $user) {
-                /* @chisel-teams */
                 $this->createTeam($user);
-                /* @end-chisel-teams */
             });
         });
     }

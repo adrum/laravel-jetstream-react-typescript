@@ -26,7 +26,9 @@ class DeleteUser implements DeletesUsers
             /* @chisel-teams */
             $this->deleteTeams($user);
             /* @end-chisel-teams */
+            /* @chisel-profile-photos */
             $user->deleteProfilePhoto();
+            /* @end-chisel-profile-photos */
             /* @chisel-api */
             $user->tokens->each->delete();
             /* @end-chisel-api */

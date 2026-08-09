@@ -31,10 +31,14 @@ class UserFactory extends Factory
             'email' => fake()->unique()->safeEmail(),
             'email_verified_at' => now(),
             'password' => static::$password ??= Hash::make('password'),
+            /* @chisel-2fa */
             'two_factor_secret' => null,
             'two_factor_recovery_codes' => null,
+            /* @end-chisel-2fa */
             'remember_token' => Str::random(10),
+            /* @chisel-profile-photos */
             'profile_photo_path' => null,
+            /* @end-chisel-profile-photos */
             /* @chisel-teams */
             'current_team_id' => null,
             /* @end-chisel-teams */

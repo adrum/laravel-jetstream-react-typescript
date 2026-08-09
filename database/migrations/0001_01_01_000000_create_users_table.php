@@ -21,7 +21,9 @@ return new class extends Migration
             /* @chisel-teams */
             $table->foreignId('current_team_id')->nullable();
             /* @end-chisel-teams */
+            /* @chisel-profile-photos */
             $table->string('profile_photo_path', 2048)->nullable();
+            /* @end-chisel-profile-photos */
             $table->timestamps();
         });
 
